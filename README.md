@@ -15,7 +15,7 @@ This repository archives the data preparation, modeling, visualizations, and fin
 | `docs/` | Source manifests, metadata, data dictionary, and cleaning documentation |
 | `scripts/` | Data acquisition, cleaning, model fitting, validation, and plotting |
 | `map/` | Standalone HTML, template, R builder, and archived predictions |
-| `report/` | LaTeX source, figures, and compiled report |
+| `report/` | Final report PDF and figures |
 | `presentation/` and `outputs/` | Slides, animations, diagnostic figures, and cleaning audits |
 
 ## Reproduce the main results
@@ -34,8 +34,6 @@ For the additional-predictor analysis, decompress the colony data first:
 gzip -dc data/processed/florida_keys_colonies_merged.csv.gz > data/processed/florida_keys_colonies_merged.csv
 Rscript scripts/07_validate_additional_predictors.R data/processed
 ```
-
-To rebuild the final report, run `latexmk -pdf coral_bleaching_final_report.tex` from `report/`.
 
 ## Source data and cleaning
 
