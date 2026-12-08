@@ -1,0 +1,48 @@
+variable,definition
+survey_id,Unique source/event/site/date key; not a permanent reef identifier.
+source,Historical FRRP or newer DRM survey system.
+event_id,Original survey campaign identifier.
+site_id,Original site ID retained as string; not globally unique across campaigns.
+survey_date,Observed dive calendar date; no dive time is available.
+year,Calendar year of survey.
+region,Stable 3-region category; transition merged into Upper Keys.
+subregion_original,"Original geographic label, including transition region."
+latitude,"Survey latitude, decimal degrees north."
+longitude,"Survey longitude, decimal degrees east (negative west)."
+coordinate_in_box,"Survey coordinate inside requested 24–26 N, 83.5–80 W box."
+n_colonies_recorded,All recorded colony rows in this site/date/event.
+n_outcome_eligible,Colonies with known bleaching category and estimated living tissue.
+n_none,Eligible colonies with N; historical blank mapped to N per protocol.
+n_pale,"Eligible colonies with P (pale, not strict bleaching)."
+n_partial,Eligible colonies with PB.
+n_full,Eligible colonies with BL.
+n_transects_with_colonies,Distinct transects represented by colony rows; not total area surveyed.
+n_species_recorded,Distinct recorded species codes; unknown/genus codes may be included.
+depth_m,Mean of per-transect median depths after feet-to-meters conversion.
+depth_within_transect_conflict,At least one transect has multiple depth values; median used.
+n_bleached,n_partial + n_full.
+n_not_bleached,n_none + n_pale.
+bleaching_prevalence_pct,"100*n_bleached/n_outcome_eligible; percentage of colonies, not tissue."
+pale_or_bleached_prevalence_pct,100*(n_pale+n_partial+n_full)/n_outcome_eligible.
+bleaching_any,1 if at least one eligible colony is PB/BL; sample-size dependent.
+n_outcome_excluded,Recorded colonies excluded from outcome denominator.
+satellite_latitude,Center latitude of nearest reference-ocean pixel.
+satellite_longitude,"Center longitude of nearest reference-ocean pixel, west-negative."
+satellite_distance_km,Great-circle distance to candidate ocean pixel; candidate shown even when rejected.
+spatial_match_ok,Inside downloaded box and candidate pixel within 7.5 km.
+pixel_id,Coordinate identifier for satellite pixel; useful for grouping validation.
+satellite_prior_date,Exact survey date minus one calendar day; model feature date.
+satellite_same_day_date,Survey calendar date; descriptive match date.
+prior_date_lag_days,Survey date minus prior date; always 1.
+sst_prior_day_c,"SST on exact previous date, degrees Celsius; primary time-safe SST feature."
+dhw_prior_day_c_weeks,"DHW on exact previous date, degree-Celsius weeks; primary heat stress feature."
+sst_mean_prior_28d_c,Mean SST for 28 calendar days ending prior date; requires all 28 days.
+sst_days_prior_28d,Available SST values in prior 28-day window.
+dhw_max_prior_84d_c_weeks,Max daily DHW in 84 calendar days ending prior date; requires all days. DHW itself already accumulates 12-week heat stress.
+dhw_days_prior_84d,Available DHW values in prior 84-day window.
+sst_same_day_c,"Exact same-date SST; descriptive field, not primary pre-survey predictor."
+dhw_same_day_c_weeks,"Exact same-date DHW; descriptive field, not primary pre-survey predictor."
+prior_date_in_dhw_source,Exact prior date exists in downloaded DHW source (not a pixel availability check).
+prior_date_in_sst_source,Exact prior date exists in downloaded SST source (not a pixel availability check).
+match_status,Matched or explicit spatial/date/pixel failure reason.
+model_ready,"Usable primary prior-day SST/DHW, positive depth, spatial match, eligible colonies. Optional features can still be missing; not model assumption validation."

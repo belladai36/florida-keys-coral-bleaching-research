@@ -1,0 +1,14 @@
+.DS_Store
+.Rhistory
+.RData
+.Rproj.user/
+__pycache__/
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+data/raw/noaa/
+data/raw/*.csv
+data/processed/florida_keys_colonies_merged.csv
+outputs/rebuilt/

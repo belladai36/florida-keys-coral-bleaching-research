@@ -1,0 +1,26 @@
+[
+  {
+    "file": "data/raw/frrp_transects_1_2.csv",
+    "url": "https://coraldrm.org/DataDownload/ExportRawCoralData",
+    "bytes": 32496765,
+    "sha256": "c970ce6835003331757062ef24839325e5b2fd79179adcb812beeaad49e26926"
+  },
+  {
+    "file": "docs/frrp_transects_1_2_metadata.pdf",
+    "url": "https://coraldrm.org/DataDownload/DownloadMetadata?fileNamePattern=FRRP_TRANSECT_ONE_AND_TWO",
+    "bytes": 529033,
+    "sha256": "ece6a7a2f8aba9659ae53dd4a6d011b8461e700586e4ec20b2dafe2f6556e909"
+  },
+  {
+    "file": "data/raw/drm_transects_1_2.csv",
+    "url": "https://coraldrm.org/DataDownload/ExportDRMRawCoralData",
+    "bytes": 5768362,
+    "sha256": "3badb74c7572233b88686553dd5adfd7aee09810e006fdc3d4d465fa88456a50"
+  },
+  {
+    "file": "docs/drm_transects_1_2_metadata.pdf",
+    "url": "https://coraldrm.org/DataDownload/DownloadMetadata?fileNamePattern=TRANSECT_ONE_AND_TWO",
+    "bytes": 516332,
+    "sha256": "7abe750c22a1896eedaf42fb33a74791d9398ef955789694ba11ab7d6c3b1cc7"
+  }
+]

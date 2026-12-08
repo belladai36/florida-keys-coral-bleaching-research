@@ -1,0 +1,56 @@
+[
+  {
+    "file": "frrp_transects_1_2.csv",
+    "rows": 269646,
+    "columns": 21,
+    "start": "2005-08-18",
+    "end": "2024-11-16",
+    "years": {
+      "2005": 3477,
+      "2006": 4732,
+      "2007": 6068,
+      "2008": 10188,
+      "2009": 12685,
+      "2010": 8102,
+      "2011": 12571,
+      "2012": 10496,
+      "2013": 4322,
+      "2014": 8017,
+      "2015": 10825,
+      "2016": 7917,
+      "2017": 4008,
+      "2018": 11039,
+      "2019": 17644,
+      "2020": 23779,
+      "2021": 22760,
+      "2022": 24263,
+      "2023": 38596,
+      "2024": 28157
+    },
+    "bleaching_codes": {
+      "P": 41434,
+      "": 180390,
+      "PB": 23368,
+      "BL": 24454
+    },
+    "note": "Rows are coral colonies, not independent reef surveys. Bleaching codes require metadata review; blanks are not automatically missing or zero."
+  },
+  {
+    "file": "drm_transects_1_2.csv",
+    "rows": 59369,
+    "columns": 20,
+    "start": "2025-08-05",
+    "end": "2026-11-11",
+    "years": {
+      "2025": 27642,
+      "2026": 31727
+    },
+    "bleaching_codes": {
+      "N": 34220,
+      "P": 13731,
+      "PB": 7593,
+      "BL": 3825
+    },
+    "note": "Rows are coral colonies, not independent reef surveys. Bleaching codes require metadata review; blanks are not automatically missing or zero."
+  }
+]

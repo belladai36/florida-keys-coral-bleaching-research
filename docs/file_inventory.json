@@ -1,0 +1,307 @@
+[
+  {
+    "file": "data/raw/drm_transects_1_2.csv",
+    "bytes": 5768362,
+    "sha256": "3badb74c7572233b88686553dd5adfd7aee09810e006fdc3d4d465fa88456a50"
+  },
+  {
+    "file": "data/raw/frrp_transects_1_2.csv",
+    "bytes": 32496765,
+    "sha256": "c970ce6835003331757062ef24839325e5b2fd79179adcb812beeaad49e26926"
+  },
+  {
+    "file": "data/raw/global_bleaching_environmental_v2.csv",
+    "bytes": 16772400,
+    "sha256": "78cc014b1e7887f26f4c44a40d4d9213212f3c6217541c6a1b69e723b61bfacb"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_dhw_1998.nc",
+    "bytes": 4262376,
+    "sha256": "3a0104a82d020ad2a76a10bb97cbba4e2d3840a673d840d66e018416cb6f098e"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_dhw_1999.nc",
+    "bytes": 4262376,
+    "sha256": "b504af2bc74391d97b34d0d397dbb9f35fdf3d1f41d0ecc2ddc00077ec0b3aec"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_dhw_2000.nc",
+    "bytes": 4274028,
+    "sha256": "2e3d39940f9cab00b6db75513c2f68150df2abe3dd40e1231cb99193d3054b8f"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_dhw_2001.nc",
+    "bytes": 4262376,
+    "sha256": "4a3e0a76bc1d9e39ea72c901b08a37ab4e3b33072657205a827479f4ed0a57d5"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_dhw_2002.nc",
+    "bytes": 4262376,
+    "sha256": "e5fae3049f4b3e19218b236315989cf64f1ec655b0c212b3412256b08857c052"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_dhw_2003.nc",
+    "bytes": 4262376,
+    "sha256": "3e31e918c076f42efbc0ffca860a9ce5e13875062ae15840c14e0e79d04d0b82"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_dhw_2004.nc",
+    "bytes": 4274028,
+    "sha256": "1babc8c047d1bd0df35f845c3853a3e98af838d547c05731cd1c913fc9e1e702"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_dhw_2005.nc",
+    "bytes": 4262376,
+    "sha256": "0360cb1d8526eb3fcd25cebac1c73b0286f755371af8ddec2846d54379bc29ea"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_dhw_2006.nc",
+    "bytes": 4262376,
+    "sha256": "e37e343e5eb830bc5b1ffc2ffbfb6580322f157b3318e5858d030e778c2ed1f8"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_dhw_2007.nc",
+    "bytes": 4262376,
+    "sha256": "3a6729e0ae6d8f5a9326bab734cd42c94753ab9f9e9291995bf434fe5fd8af06"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_dhw_2008.nc",
+    "bytes": 4274028,
+    "sha256": "1c1bd095100d00a29a369c744bd0c649242268a2da69d074ed6b9ec3b2e2d976"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_dhw_2009.nc",
+    "bytes": 4262376,
+    "sha256": "de412653fac320bb04b465d350157a9f8e71cf11c654af2b8b395fc3bfdc4d59"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_dhw_2010.nc",
+    "bytes": 4262376,
+    "sha256": "a0208ccdfa229bc4aba231e7e1899634da0c4e38a06b0ea55cabd59ae8b0cb8c"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_dhw_2011.nc",
+    "bytes": 4262376,
+    "sha256": "b6bbaad7175b8024ee9d8b15cf4accc56544e5577705456ab97644fac1636cc1"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_dhw_2012.nc",
+    "bytes": 4274028,
+    "sha256": "ebbf402ffba0fe16fbe89aa88ab37b7f03e85c40a00d28f6fd080b42782fc9e4"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_dhw_2013.nc",
+    "bytes": 4262376,
+    "sha256": "837ca33afd120677648adee45513d933238cc520af9d4c2727831483987b05c4"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_dhw_2014.nc",
+    "bytes": 4262376,
+    "sha256": "f4c382b1ae390ec83deaa40251f8934a2fb1bd3098fe1c505aa477865d82b8ac"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_dhw_2015.nc",
+    "bytes": 4262376,
+    "sha256": "6709874d0ee0551d2b91110e298fd9b4a8cd95ab4d049444e9cd5e73dd38f162"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_dhw_2016.nc",
+    "bytes": 4274028,
+    "sha256": "f9bb2fd5ab544a398df23423a56af4eed989455595f6b08c0e4267460a2cde0e"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_dhw_2017.nc",
+    "bytes": 4262376,
+    "sha256": "28f81fd0175ac4e2f053d988e76ff5c4bf3e147b5c513cd78faf5ff7778244dd"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_dhw_2018.nc",
+    "bytes": 4262376,
+    "sha256": "298a85088a3bad29b6b75f8dd9214eb09184f67c9a516ee0a9b975a57d7600ed"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_dhw_2019.nc",
+    "bytes": 4262376,
+    "sha256": "89726e548b41b44dcfa3b6fba10bfc6782ae3717178494bda23a0ba11bf4d3c4"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_dhw_2020.nc",
+    "bytes": 4274028,
+    "sha256": "ffd9ccba066a7597a1de0306c9a6f7a2df41d2879ae090323645e3df507b1384"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_dhw_2021.nc",
+    "bytes": 4262376,
+    "sha256": "cb5d50638a9cdb681c850e919f11bdcf3a9e7ba66eb962d606197436057478e5"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_dhw_2022.nc",
+    "bytes": 4262376,
+    "sha256": "682aaa6c74b466bc13131fc6b68d32a476232062bc8012ea15df4b3651661880"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_dhw_2023.nc",
+    "bytes": 4262376,
+    "sha256": "e6514a38efc201071a0bbd12b20ceb279b604b55d0101ccbf51e4b8353f8fffe"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_dhw_2024.nc",
+    "bytes": 4274028,
+    "sha256": "854e53fd5a73c0a405041b4a8e0b8fda7b540098143b765755320348f87cf4f0"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_dhw_2025.nc",
+    "bytes": 4180812,
+    "sha256": "04f5ca0348cbb71decbcb96f75b559ea7fbc05e1b07c356984d492cc6178de43"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_dhw_2026.nc",
+    "bytes": 3679756,
+    "sha256": "a2effdb858a1dd8fcc208cebffa7502a9d206646de53e8837564affa25898cdf"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_sst_1998.nc",
+    "bytes": 8515000,
+    "sha256": "26bd53516942899badaefcf93d600820af7d8a65bc3f204965567e81e73b2f9c"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_sst_1999.nc",
+    "bytes": 8515000,
+    "sha256": "5e74bd6cde77e4b30a15e89c2e95453943f4d9c6d7143c00e614935ae605c22a"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_sst_2000.nc",
+    "bytes": 8538296,
+    "sha256": "5f4b4ce5f5a9d19edcd01f8d4806545748e458483930c3d86268f7d080c9f71d"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_sst_2001.nc",
+    "bytes": 8515000,
+    "sha256": "d224653b637e4416b55641f785b056167748065d90a9f3333896dfc9bc965a5b"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_sst_2002.nc",
+    "bytes": 8515000,
+    "sha256": "95c8926097e876b5c6e49f68daaf943d61f57da5fb08e64abde72baf8233b5d2"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_sst_2003.nc",
+    "bytes": 8515000,
+    "sha256": "649e2883b1b56e5ed1cf2a11f8adaa6c186c259ad91450818bdddaa876c61942"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_sst_2004.nc",
+    "bytes": 8538296,
+    "sha256": "d0423e16991ae3fab03625f6e2544f254236868ef2e2dd0adcce055e1ccea729"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_sst_2005.nc",
+    "bytes": 8515000,
+    "sha256": "e022482d02581d912ccb0b7e733f79b6569e583aefc89aed383c5c4559425d23"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_sst_2006.nc",
+    "bytes": 8515000,
+    "sha256": "ff1ffee72116d12b3c306eac8ab542818c71db29d8c6743d7952e2efe6665ae9"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_sst_2007.nc",
+    "bytes": 8515000,
+    "sha256": "34cc089ff2ff9c078a676fbfa3609d53b97413b0fc863c379b254df4e8edf319"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_sst_2008.nc",
+    "bytes": 8538296,
+    "sha256": "f10c4dc17237bc627e792a8dfaf61e7570e3d1661567760d72084b466d661fa5"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_sst_2009.nc",
+    "bytes": 8515000,
+    "sha256": "478d4e76e73b3cc14359adacde799cdfcce4b80fa473a7a624828fdf689b4833"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_sst_2010.nc",
+    "bytes": 8515000,
+    "sha256": "3e2c11aaf502019b6fb4c14c87b439dea258137e30826f90f561265348e1f573"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_sst_2011.nc",
+    "bytes": 8515000,
+    "sha256": "18e74d5a6364ed61f80ef2672ea4aaa2f54d1f99d882bc3979c83c69eb8711a8"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_sst_2012.nc",
+    "bytes": 8538296,
+    "sha256": "bfc9bd60764fb3c25104ca4df4279f8d05faddc2240019c456b0e389105f2beb"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_sst_2013.nc",
+    "bytes": 8515000,
+    "sha256": "9cd4363ab6b0a69a28a0c45de2c21868ca0b321127d9cffad07a9cc2035dfe81"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_sst_2014.nc",
+    "bytes": 8515000,
+    "sha256": "0759afd85b85d71fe840e8674477166e06f9187db2cd84c181d02978e7475698"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_sst_2015.nc",
+    "bytes": 8515000,
+    "sha256": "092b81a3bed4b45648fdb21b20f4cb7e73308bbd3b5f230c15e2e84394974d1c"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_sst_2016.nc",
+    "bytes": 8538296,
+    "sha256": "213f3ead6b8f9f4f2ebe29c371c27ee62a48eb21de01c93a8d20e0008ecd69de"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_sst_2017.nc",
+    "bytes": 8515000,
+    "sha256": "e85a70a5c9743c833c2a2cbd4049ca1e18780d7b6ba0ed86512eb00a119bdb0c"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_sst_2018.nc",
+    "bytes": 8515000,
+    "sha256": "57f074e341c133108e78c1039f0537474f0d6b9096011552a47c2263aa3f18df"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_sst_2019.nc",
+    "bytes": 8515000,
+    "sha256": "b785003a040292f28aca88c93cec29aa03bbeee19727cea402c3862b8d4f80ec"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_sst_2020.nc",
+    "bytes": 8538296,
+    "sha256": "b97bf8c35f6f3468591dc51b541009228462a30e96a88b87fe3b0fdc670c3195"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_sst_2021.nc",
+    "bytes": 8515000,
+    "sha256": "afa09ca4dc4b416795d76ca584c76a6e2648121f3ef54857e21c6fb874028e20"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_sst_2022.nc",
+    "bytes": 8515000,
+    "sha256": "c63f6c2c8efdc65d745107db815c446ff11aec8ff9d21d8f50cce7e260fcb36d"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_sst_2023.nc",
+    "bytes": 8515000,
+    "sha256": "27dad1f5a30ccaedae28708a3c77d220e8fd0b44cfa1f14abc0dbfc8e01c22f7"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_sst_2024.nc",
+    "bytes": 8538296,
+    "sha256": "a64a95c629c2f13efa1910299d53f76c05b6a069161da43ebd2082a15b34421d"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_sst_2025.nc",
+    "bytes": 8491704,
+    "sha256": "74aeaaa1e55e3e7338f71bf73aa069dd346959ab70c92b73ee19e51ae5643403"
+  },
+  {
+    "file": "data/raw/noaa/florida_keys_daily_sst_2026.nc",
+    "bytes": 7466664,
+    "sha256": "5a1c875db447b68479561465412f033e07c7c3ae61c206e981fb67310272cc14"
+  }
+]

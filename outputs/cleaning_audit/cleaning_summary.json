@@ -1,0 +1,46 @@
+{
+  "raw_source_counts": [
+    {
+      "source": "FRRP",
+      "raw_rows": 269646,
+      "keys_rows": 150079,
+      "eligible_colonies": 149780,
+      "no_live_tissue_or_invalid_mortality": 299,
+      "unknown_bleaching_codes": 0,
+      "identical_attribute_rows_retained": 14343,
+      "size_quality_flags_retained": 169
+    },
+    {
+      "source": "DRM",
+      "raw_rows": 59369,
+      "keys_rows": 30135,
+      "eligible_colonies": 30128,
+      "no_live_tissue_or_invalid_mortality": 7,
+      "unknown_bleaching_codes": 0,
+      "identical_attribute_rows_retained": 5360,
+      "size_quality_flags_retained": 72
+    }
+  ],
+  "keys_colonies": 180214,
+  "surveys": 2871,
+  "model_ready_surveys": 2865,
+  "model_ready_colonies": 179524,
+  "survey_start": "2005-08-18",
+  "survey_end": "2026-10-29",
+  "match_status_counts": {
+    "matched": 2865,
+    "coordinate_outside_download_box": 6
+  },
+  "depth_conflicts_within_transect": 2,
+  "outcome_ineligible_surveys": 0,
+  "maximum_matched_distance_km": 4.717887416200641,
+  "sst_missing_prior_day": 6,
+  "dhw_missing_prior_day": 6,
+  "exact_prior_day_match": true,
+  "no_future_model_features": true,
+  "duplicate_colonies_removed": 0,
+  "inputs": {
+    "data/raw/frrp_transects_1_2.csv": "c970ce6835003331757062ef24839325e5b2fd79179adcb812beeaad49e26926",
+    "data/raw/drm_transects_1_2.csv": "3badb74c7572233b88686553dd5adfd7aee09810e006fdc3d4d465fa88456a50"
+  }
+}

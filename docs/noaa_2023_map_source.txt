@@ -1,0 +1,5 @@
+NOAA Coral Reef Watch Thermal History Version 3.5
+2023 Annual Maximum Degree Heating Week regional map, sector 04A
+Source: https://coralreefwatch.noaa.gov/data2/thermal_history/v3.5/image/ann_max_dhw/ann_max_dhw_2023_04A.png
+Product page: https://coralreefwatch.noaa.gov/product/thermal_history_v3.5/annual_max_dhw.php
+Downloaded 2026-11-18. Original image unchanged; Gulf of Mexico and Florida regional extent. Florida Keys are near the right edge. Measures accumulated heat stress, not observed bleaching prevalence.

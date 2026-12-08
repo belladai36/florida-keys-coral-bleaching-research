@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Florida Keys coral bleaching map</title>
+<style>
+:root{color-scheme:light;--background:#fff;--foreground:#192a37;--muted-foreground:#506273;--secondary:#fffdf7;--blue:#77b6e8;--destructive:#a52c26}
+@supports (color: light-dark(white, black)) {
+:root{color-scheme:light dark;--background:light-dark(#fff,#18232c);--foreground:light-dark(#192a37,#f1f6f9);--muted-foreground:light-dark(#506273,#abbecb);--secondary:light-dark(#fffdf7,#384854);--blue:light-dark(#77b6e8,#507d9e);--destructive:light-dark(#a52c26,#ff8d88)}
+}
+body{margin:0;background:var(--background);color:var(--foreground);font:16px/1.5 system-ui,sans-serif}
+main{max-width:860px;margin:24px auto;padding:0 16px}
+button,select{font:inherit;max-width:100%;padding:.25rem .5rem}
+#fk-bleaching .fk-layers label{min-width:0;max-width:100%;white-space:nowrap}
+#fk-bleaching .fk-layers select{min-width:0}
+#fk-bleaching .fk-head{padding-right:0}
+.cursor-interaction,button{cursor:pointer}
+.text-small{font-size:.875rem}
+.text-muted{color:var(--muted-foreground)}
+</style>
+</head>
+<body><main>
+<section id="fk-bleaching">
+  <style>
+    #fk-bleaching { color:var(--foreground); }
+    #fk-bleaching .fk-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:.35rem .8rem; padding-right:90px; margin-bottom:.6rem; }
+    #fk-bleaching h2 { margin:0; font-size:1.1rem; }
+    #fk-bleaching .fk-date { font-variant-numeric:tabular-nums; font-weight:650; }
+    #fk-bleaching .fk-time { display:flex; align-items:center; gap:.65rem; min-width:0; }
+    #fk-bleaching .fk-time input { flex:1; min-width:0; }
+    #fk-bleaching .fk-maps {display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+    #fk-bleaching .fk-maps.compare {grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:650px){#fk-bleaching .fk-maps.compare{grid-template-columns:1fr}}
+    #fk-bleaching .fk-history{width:100%;height:auto;display:block}
+    #fk-bleaching figure{margin:0;min-width:0}
+    #fk-bleaching figcaption{font-weight:600}
+    #fk-bleaching [hidden]{display:none!important}
+    #fk-bleaching .fk-map { display:block; width:100%; height:auto; margin:.7rem 0 .45rem; }
+    #fk-bleaching .fk-land { fill:var(--secondary); stroke:var(--muted-foreground); stroke-width:.75; }
+    #fk-bleaching .fk-water { fill:#f1f8fd; fill:color-mix(in srgb,var(--blue,var(--viz-series-1)) 10%,var(--background)); }
+    #fk-bleaching .fk-dot { stroke:var(--foreground); stroke-width:.55; }
+    #fk-bleaching .fk-selection { pointer-events:none; fill:none; stroke:var(--foreground); stroke-width:2.5; }
+    #fk-bleaching .fk-selection-underlay { stroke:var(--background); stroke-width:6; }
+    #fk-bleaching .fk-detail[data-selected] { font-weight:600; }
+    #fk-bleaching .fk-outside { stroke:var(--destructive); stroke-width:1.8; }
+    #fk-bleaching .fk-legend { display:flex; flex-wrap:wrap; gap:.25rem .8rem; align-items:center; margin:.35rem 0; }
+    #fk-bleaching .fk-key { display:inline-flex; gap:.25rem; align-items:center; white-space:nowrap; }
+    #fk-bleaching .fk-swatch { display:inline-block; width:.66rem; height:.66rem; border-radius:50%; }
+    #fk-bleaching .fk-layers { display:flex; flex-wrap:wrap; gap:.5rem .9rem; margin:.45rem 0; }
+    #fk-bleaching .fk-layers label { display:flex; gap:.35rem; align-items:center; }
+    #fk-bleaching .fk-detail { min-height:2.4em; }
+    #fk-bleaching .fk-source { margin:.35rem 0 0; }
+  </style>
+  <div class="fk-head">
+    <h2>Coral bleaching in the Florida Keys</h2>
+    <span class="fk-date" data-year></span>
+    <span class="text-small text-muted" data-stage></span>
+  </div>
+  <div class="fk-time">
+    <button class="btn btn-primary" type="button" data-play>Play</button>
+    <label for="fk-year-slider">Year</label>
+    <input class="form-range" id="fk-year-slider" type="range" min="2005" max="2027" value="2026">
+  </div>
+  <div class="fk-layers">
+    <label for="fk-left-estimate">Left layer <select class="form-select" id="fk-left-estimate"></select></label>
+    <label for="fk-estimate">Right layer
+      <select class="form-select" id="fk-estimate">
+        <option value="7">Observed</option>
+        <option value="13" selected>Selected blend (75% logistic / 25% historical)</option>
+        <option value="14">Experimental blend (learned weights)</option>
+        <option value="11">Rolling 10-year logistic</option>
+        <option value="12">Updated historical rate</option>
+        <option value="blendError">Selected blend prediction error</option>
+        <option value="8">Original linear regression</option>
+        <option value="9">Original logistic regression</option>
+        <option value="linearError">Original linear prediction error</option>
+        <option value="logisticError">Original logistic prediction error</option>
+        <option value="dhw">Heat stress (DHW)</option>
+      </select>
+    </label>
+    <label>Region <select id="fk-region"><option>All Keys</option><option>Lower Keys</option><option>Middle Keys</option><option>Upper Keys</option></select></label>
+    <label><input type="checkbox" id="fk-compare"> Use different years</label>
+    <label data-compare-control hidden>Right year <select id="fk-other-year"></select></label>
+    <label for="fk-survey">Survey <select class="form-select" id="fk-survey"></select></label>
+  </div>
+  <div class="fk-detail text-small" data-detail aria-live="polite"></div>
+  <div class="fk-maps"><figure><figcaption data-main-caption></figcaption>
+  <svg class="fk-map" viewBox="0 0 700 444" role="img" aria-label="Map of southern Florida and the Florida Keys with survey markers colored by bleaching prevalence">
+    <rect class="fk-water" width="700" height="444"></rect>
+    <path class="fk-land" fill-rule="evenodd" d="M570.1,4.5L569.8,20.3L568,25.7L563.2,32.4L560.8,38.3L560.3,44.2L561.2,51.1L562.5,52.9L564.6,54.2L565.7,55.9L563.3,60.4L561.2,66.4L563.6,69L567.2,71.1L569.3,73.6L568.9,77.6L558.4,86.9L545.3,101.9L543.9,104.3L543.4,107L542.4,110L537.5,115.7L537.1,119.2L536.3,125.5L539.8,130.3L543.5,133.9L543.4,136.9L539,133.3L533.4,125L529.4,123.6L529.4,118.7L524.9,119.1L519.1,121.8L515.5,125.9L521.8,126.5L527.1,129.5L530.6,134.5L531.5,141L529.4,141L528.5,134L524.1,129.9L518.4,129.1L513.4,132.3L512.5,130.1L511.2,128.3L509.6,126.9L507.6,125.9L508.7,123.9L509.5,122.6L510.8,121.9L513.4,121.4L513.1,120L512.7,119.1L511.6,117L507.8,117.5L496.2,117.7L491.8,119.2L488.9,124.3L486.9,131.3L484.3,136.1L479.7,134.5L480.7,133.8L481.1,133.9L481.4,133.7L481.9,132.3L471.3,134.7L469.7,135.7L470.3,138.7L471.2,140.8L471.4,142.7L469.7,145.4L467.9,145.4L463.5,142.7L459.8,144.4L454,150L450.5,150.7L445.7,150.4L441,148.9L438.2,145.4L437.6,146.7L436.9,147.6L436.4,148.5L436,150L434.7,149L433.2,148.3L431.6,147.2L430.1,145.4L429.1,148L428.1,149L426.7,148.7L424.2,147.8L424.2,145.4L425.2,142.8L416.6,141L412.3,136.9L404.2,142.2L403,142.6L396.3,150L390.9,151L379.8,151.2L370.4,153.2L358.7,154.3L345.2,157.6L340.7,156.5L327.1,143.4L322.3,133.3L319,123.6L319.4,113.5L322.5,101L327.3,90.4L332.6,86.2L330.8,90.7L334.4,91.5L337.8,93.8L340.8,96.7L342.7,99.3L347.7,109.1L348.6,109.2L352.4,111.9L374.6,121.4L374.6,123.6L372.9,124.1L370.2,125.4L368.6,125.9L368.6,127.9L373.7,130L380,130.3L386.3,128.5L391.4,124.7L394.3,117.8L392.3,112.1L375.8,94.5L370.5,91.7L360.3,90L355.3,86.9L353.7,86.2L342.7,84L329.3,73.2L327.1,69.8L326.7,66.4L325.2,59.8L324.9,56.7L320.8,44.3L311.3,33.7L308.1,27.4L313.5,23.8L315.3,21.7L316.4,19.2L315.9,16.9L313.1,15.6L306.5,17.2L303.2,15.8L302.1,12.8L300.3,4.2L570.1,4.2L570.1,4.5ZM205.9,318.5L206.6,317.4L207.5,316.8L209.6,314.1L205.4,311.3L203.6,309.8L201.9,307.6L210.4,310L214.2,312.5L215.8,316.3L217.5,316.3L218.9,312L218,308.8L214.8,307.2L209.6,307.6L209.6,305.2L211.2,303.4L210.8,302.2L208.8,301.4L205.9,301L207.8,294.3L209.6,294.3L209.5,296L210,296.4L210.9,296.3L211.8,296.7L213.8,300.1L223.7,311.7L223.7,314.1L216.5,319.2L206.6,323.4L185.9,329.3L185.9,327.2L191.5,322.4L194.8,321.1L197.8,322.8L204.1,319.7L205.9,318.5ZM278.9,298.7L278.2,300.2L276,297.2L273.3,295.5L272.4,294.4L271.5,292.2L272.7,291L274.8,291.2L277.4,294L278.9,298.7ZM247.3,276.3L249.4,276.7L258,283.5L267.3,296.6L271.6,309.2L265.2,314.1L264.7,304.6L245.6,274.7L246.4,275.8L247.3,276.3ZM348.2,289.3L346.4,292.4L344.9,296.7L343.4,291.9L340.2,290.1L330.8,290L336.8,287.2L352.5,282.2L358.7,281.3L358.5,283.5L357.6,284.5L350.8,287.2L348.2,289.3ZM386.4,272.6L382.2,276.5L360.7,285.6L383.2,270.3L392.4,268.2L392.4,270.2L391.2,271.3L389.9,271.9L386.4,272.6ZM509.6,191.7L498.9,205.7L492.4,212.3L486.7,212.4L485.2,208.9L487.9,207.1L492.3,206.1L495.6,204.8L499,193.6L500.6,191.7L505.3,191.1L507.5,189.5L511.6,182.7L518.7,175.1L520.7,171.4L519.6,167.3L525.9,166.4L528.9,164.7L531.5,160.9L530.1,158.5L530,157.4L531.1,157.4L533.3,158.5L534.4,154.8L532.8,151.7L529.5,150.5L525.4,152.2L527.1,146.5L540.2,149.3L545.8,135.4L556.5,123.7L559.2,117L558.5,112.3L556.4,110.2L554.2,108.5L553.1,104.9L554.9,102.9L564.2,100.6L568,98.2L575.8,86.7L580.8,83.6L587.1,86.2L586.2,87.9L585.2,89.1L584.2,90L583,90.7L581,92.8L579.1,96.5L577.6,100.3L577,102.8L575.6,106L567.1,117L557.6,130.7L554,138.5L555.3,143.4L555.3,145.4L531.7,168.8L528.6,170.5L525.4,169.6L523.5,173.1L520.8,180.5L518.6,183.8L509.6,191.7ZM47.6,337.7L46.1,338.9L43.2,339.8L43.4,338.8L46.3,338L47.6,337.7ZM162.8,326.7L164.1,324.8L165.9,324.8L168.7,327.1L172.1,326.9L180,324.8L180.6,326.3L181.9,331.7L160,338L161.2,337L164.1,333.7L164.1,331.7L162.6,330.1L162.2,328.5L162.8,326.7ZM45.9,328.8L43.5,327.5L41.5,326.3L40,326.2L38.3,326.4L39.1,325.4L42.4,324.7L46,325.8L48.8,328.5L49.3,332L48.6,335.1L48.2,333.4L45.9,328.8ZM251.3,306.4L250.1,308.9L248.1,307.6L247.3,306.6L249.3,305.2L251.3,306.4ZM293.4,301.4L294.9,301.2L295.4,302.5L293.1,304.9L290.3,306.4L289.9,305.7L293.4,301.4ZM240.5,298.4L242.2,301.3L243,304.9L242.4,308L240.8,307.9L240.2,306.5L236.8,303.6L236.4,301.5L238.3,299.8L238.8,299.3L237.8,299.3L238.3,298.2L240.5,298.4ZM219.6,300.5L219.9,296.3L221.1,292.9L222,292.7L223.4,293.5L225.2,293.7L227.4,294.7L229.5,296.5L230.5,297.6L231.3,301L231.7,306.8L230.8,308.2L229.6,305.9L228,304.3L226.2,303.7L224.7,304.1L223.5,304.9L222.2,304.6L221.4,303.9L220.8,303.2L219.6,300.5ZM451.9,241.3L447.5,244.3L446.1,244.1L446.8,242L448.6,240.3L451.1,239L457,234.5L457.4,236L454.1,239.8L451.9,241.3ZM357.9,98L358.8,101.5L356.2,105.2L355.3,107.4L353.3,108.7L350.9,107.9L348.7,104L347.6,99.9L349.2,97.2L353,96.7L356.5,97.4L357.9,98ZM342.1,87.6L344.5,88L345.3,90.4L345.5,91.8L344.8,93.2L344,96.3L341.2,94.6L338.8,92.7L334.9,88.7L336.5,87L338.3,87.5L337.6,88.2L338.8,88.4L342.1,87.6ZM605.5,36.8L605.9,38.4L605.4,40.9L604.9,42.4L603.8,49.4L601.1,56.6L597.2,63.4L593,67.3L592.6,66.8L591.9,66.8L591,66.4L595,63.2L597.5,58.1L602.1,39.5L602.9,38L605.5,36.8ZM153.8,335.4L153.5,335.5L152.3,333.7L151.3,336.1L150.1,338L147.4,340L143,341.3L134.3,342.4L135.5,337.4L138,336.7L141,337.8L144.2,338L146.3,336.9L152.3,331.7L154.1,331.7L155.6,332.6L156.8,333.8L157.7,335.5L158.2,338L156.6,337.5L155.5,336.6L154.8,335.4L154.1,333.7L153.8,334.4L153.8,335.4ZM427.6,257.2L422.9,258.5L412.3,259.3L415.2,255.7L428.1,246.4L427.6,249.6L427.6,251.7L428.3,252.3L430.1,250.6L431.9,250.6L432,252L431.6,253L430.1,254.9L427.6,257.2ZM481,216.9L478.6,220.7L472.6,226.9L469.6,228L478.8,216.8L480.8,215.1L481.1,216.2L481,216.9ZM36.6,339.8L37.2,339.5L37.2,339.7L37.4,339.7L37.4,340.2L37.1,340.4L36.9,340.3L36.6,339.8ZM33.1,338.9L33.9,339.7L33.4,340.3L32.7,339.5L33.1,338.9ZM33,335.1L33,336.9L32.7,336.4L33,335.1ZM35.5,333.1L35.6,332.4L36.1,333L35.5,333.1ZM458.4,227.6L457.3,228L457.1,226.3L458.4,227.6ZM433,216.5L432.8,216.8L431.7,215.5L433,216.5ZM449.8,196.3L447.8,197.9L447.9,195.8L449.8,196.3ZM409.7,186.2L409.3,186.5L408.7,185.4L409.7,186.2ZM441.8,187.5L439.8,184.3L440.9,183.2L441.9,185.9L441.8,187.5ZM474.2,171.3L472.9,172.2L472.1,170.2L473.4,169.4L474.2,171.3ZM463.1,163.4L466.1,163.8L467.1,165.8L463.1,163.4ZM471.7,165.8L470.9,165.4L470.5,163.6L469.3,162.3L469.2,161.4L470.7,161L472.1,161.9L472.9,163.1L472.9,165.4L472.3,166.8L471.7,165.8ZM516.3,165L515.7,164.1L516.4,162.8L517.1,162.5L517.5,161.2L519.6,159.5L520.9,156.4L521.7,160.8L520.1,161L516.3,165ZM461.7,156.9L462.9,157.6L463.2,159.3L462.2,159.7L461.3,160L461.7,156.9ZM473.2,153.7L474.3,152.7L474.6,153.3L475.8,157.2L475.3,160.4L474,160.5L473,157L473.2,153.7ZM455.5,152.5L455,155L453.4,152.6L455.5,152.5ZM485.7,140.6L487.8,141.5L489.8,142.7L488.7,144.9L485.4,143.4L484.5,142L485.7,140.6ZM502.3,137L503.6,136.5L504.1,135.3L505.1,135.1L503.9,137.8L501.7,138.3L501.4,138.1L502.3,137ZM384.5,123.9L384.8,126.3L384.4,126.3L381.7,125.6L384.1,121.9L384.8,120.4L384.1,119.4L385.7,119.6L387.6,120.1L387.5,121.4L388,121.9L386.7,122.7L384.5,123.9ZM387.4,115.7L387.8,113.3L389.5,111.4L391.2,113.4L392.8,117.5L392.2,120.3L391.1,122.3L390.5,122.5L390.1,117.8L389.1,115.9L388,116.1L387.4,115.7ZM376.3,116.4L375.8,115.1L377,113.6L376.9,113.3L376.6,112.6L376.7,112.1L378.3,112.4L380.1,114.7L378.1,115L376.3,116.4ZM357.8,92.5L358.4,93.7L355.8,95.8L352.7,96.5L351.3,95.2L350.6,93.4L351.1,91.6L352.8,91.1L357.8,92.5ZM337.1,83.8L338.9,83L344.3,85L348.9,85.8L348.6,86.7L338.3,86.1L336.2,85.4L337.1,83.8Z"></path>
+    <g fill="var(--muted-foreground)" font-size="18" pointer-events="none">
+      <text x="505" y="48">South Florida</text>
+      <text x="40" y="110">Gulf of Mexico</text>
+      <text x="458" y="356">Atlantic Ocean</text>
+    </g>
+    <g data-marks></g>
+  </svg></figure><figure data-other-map hidden><figcaption></figcaption></figure></div>
+  <div class="fk-legend text-small" aria-label="Bleaching percentage legend">
+    <span data-units></span><span data-key></span><span data-outlier hidden>× Outside 0–100%</span>
+  </div>
+  <h2>Bleaching over time</h2>
+  <div class="fk-legend text-small" data-history-key></div>
+  <svg class="fk-history" viewBox="0 0 700 215" role="img" aria-label="Annual colony-weighted observed bleaching and predictions"></svg>
+  <p class="fk-source text-small text-muted">Coastline: Natural Earth, 1:10m land.</p>
+  <script type="application/json" data-rows>__SURVEY_DATA__</script>
+  <script>
+(() => {
+  const root = document.getElementById("fk-bleaching");
+  const find = selector => root.querySelector(selector);
+  const rows = JSON.parse(find("[data-rows]").textContent);
+  const years = Object.keys(rows).map(Number);
+  const slider = find("#fk-year-slider"), layer = find("#fk-estimate");
+  const leftLayer = find("#fk-left-estimate");
+  leftLayer.innerHTML = layer.innerHTML;
+  leftLayer.value = "7";
+  const region = find("#fk-region"), survey = find("#fk-survey");
+  const compare = find("#fk-compare"), otherYear = find("#fk-other-year");
+  const otherFigure = find("[data-other-map]"), play = find("[data-play]");
+  const detail = find("[data-detail]"), mainMap = find(".fk-map");
+  const otherMap = mainMap.cloneNode(true);
+  otherFigure.append(otherMap);
+  years.forEach(year => otherYear.add(new Option(year, year)));
+  otherYear.value = "2024";
+  const logisticWeight = Number("__LOGISTIC_WEIGHT__");
+  const prevalenceColors = ["#440154","#3b528b","#21918c","#5ec962","#fde725"];
+  const heatColors = ["#f8e4a2","#f8b95a","#eb8431","#c74a24","#83231b"];
+  const errorColors = ["#275ab2","#8ab6e5","#c4c5c7","#f19b72","#ab3620"];
+  const series = [
+    ["Observed", "#537c9d", row => observed(row)],
+    ["Rolling logistic", "#b6571c", row => row[11]],
+    ["Historical rate", "#776887", row => row[12]],
+    ["Selected 75/25 blend", "#168778", row => row[13]]
+  ];
+  const svg = (name, attrs) => {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", name);
+    Object.entries(attrs).forEach(([k,v]) => el.setAttribute(k,v));
+    return el;
+  };
+  const observed = r => r[7] === null ? null : 100 * r[7] / r[6];
+  const filtered = year => rows[year].filter(r => region.value === "All Keys" || r[5] === region.value);
+  const stage = year => year <= 2023 ? "Training data" : year <= 2026 ? "Holdout" : "Illustrative extrapolation";
+  const mean = (group, value) => {
+    const valid = group.filter(r => value(r) !== null);
+    return valid.length ? valid.reduce((s,r) => s + r[6]*value(r),0) /
+      valid.reduce((s,r) => s + r[6],0) : null;
+  };
+  const pct = v => v === null ? "Unavailable" : v.toFixed(1) + "%";
+  const errorColumns = {linearError:8, logisticError:9, blendError:13};
+  const isRolling = (key = layer.value) => ["11","12","13","14","blendError"].includes(key);
+  function activeLayer(key = layer.value) {
+    if (key === "dhw") return {
+      name:"Heat stress (°C-weeks)", colors:heatColors, cuts:[4,8,12,16],
+      labels:["0–<4","4–<8","8–<12","12–<16","16+"], value:r=>r[10],
+      format:v=>v===null?"Unavailable":v.toFixed(1)+" °C-weeks"
+    };
+    if (key in errorColumns) return {
+      name:"Prediction error (pp): negative = underprediction, positive = overprediction", colors:errorColors, cuts:[-40,-10,10,40],
+      labels:["<−40","−40 to <−10","−10 to <10","10 to <40","40+"],
+      value:r=>observed(r)===null || r[errorColumns[key]]===null ? null : r[errorColumns[key]]-observed(r),
+      format:v=>v===null?"Unavailable":(v>0?"+":"")+v.toFixed(1)+" pp"
+    };
+    return {
+      name:"Bleaching", colors:prevalenceColors, cuts:[20,40,60,80], bounded:true,
+      labels:["0–<20%","20–<40%","40–<60%","60–<80%","80–100%"],
+      value:key==="7"?observed:r=>r[Number(key)],
+      format:key==="12" ? v=>v===null?"Unavailable":v.toFixed(2)+"%" : pct
+    };
+  }
+  const keys = entries => entries.map(([name,color]) =>
+    '<span class="fk-key"><span class="fk-swatch" style="background:'+color+'"></span>'+name+'</span>').join(" ");
+  find("[data-history-key]").innerHTML = keys(series.map(([name,color])=>[name,color]))+
+    " · Shaded: 2024–2026 evaluation · Open markers: 2027 scenario";
+  let timer, selection=-1, yearManuallyChosen=false;
+  function stop() {
+    clearInterval(timer);
+    timer=undefined;
+    play.textContent="Play";
+  }
+  function drawMap(map, group, active, selectable) {
+    const marks=map.querySelector("[data-marks]");
+    const fragment=document.createDocumentFragment();
+    let outside=false;
+    group.forEach((r,i)=>{
+      const value=active.value(r);
+      if (value===null) return;
+      const bad=active.bounded && (value<0 || value>100);
+      outside ||= Boolean(bad);
+      const bin=active.cuts.filter(cut=>value>=cut).length;
+      const dot=bad ? svg("path",{d:`M${r[0]-3},${r[1]-3}l6,6m0,-6l-6,6`,class:"fk-outside"}) :
+        svg("circle",{cx:r[0],cy:r[1],r:4,fill:active.colors[bin],class:"fk-dot"});
+      const tooltip=svg("title",{});
+      tooltip.textContent=r[5]+" · "+active.format(value);
+      dot.append(tooltip);
+      if (selectable) {
+        dot.classList.add("cursor-interaction");
+        dot.onclick=()=>{selection=i;stop();render(false);};
+      }
+      fragment.append(dot);
+    });
+    const selected=selectable && group[selection];
+    if (selected && active.value(selected)!==null) {
+      for (const cls of ["fk-selection fk-selection-underlay","fk-selection"]) {
+        fragment.append(svg("circle",{cx:selected[0],cy:selected[1],r:10,class:cls}));
+      }
+    }
+    marks.replaceChildren(fragment);
+    return outside;
+  }
+  function drawHistory(year) {
+    const chart=find(".fk-history");
+    const x=y=>48+(y-2005)*28.75, y=v=>175-v*1.45;
+    const history=Object.fromEntries(years.map(year=>[year,filtered(year)]));
+    chart.replaceChildren();
+    const add=(name,attrs,content)=>{
+      const el=svg(name,attrs);
+      if (content!==undefined) el.textContent=content;
+      chart.append(el);
+      return el;
+    };
+    add("rect",{x:x(2023.5),y:30,width:x(2026.5)-x(2023.5),height:145,fill:"var(--blue)",opacity:.15});
+    for (const value of [0,25,50,75,100]) {
+      add("line",{x1:48,x2:681,y1:y(value),y2:y(value),stroke:"var(--muted-foreground)",opacity:.28});
+      add("text",{x:40,y:y(value)+4,"text-anchor":"end",fill:"var(--foreground)","font-size":14},value+"%");
+    }
+    for (const label of [2005,2010,2015,2020,2023,2027]) {
+      add("text",{x:x(label),y:199,"text-anchor":"middle",fill:"var(--foreground)","font-size":14},label);
+    }
+    const highlight = (year,dash) => add("line",{x1:x(year),x2:x(year),y1:22,y2:175,stroke:"var(--foreground)","stroke-dasharray":dash});
+    highlight(year,"4 3");
+    if(compare.checked) highlight(Number(otherYear.value),"2 5");
+    for (const [name,color,value] of series) {
+      let prior=null;
+      for (const yr of years) {
+        const current=mean(history[yr],value);
+        if (current===null) {prior=null;continue;}
+        if (prior) add("line",{x1:x(prior[0]),y1:y(prior[1]),x2:x(yr),y2:y(current),stroke:color,
+          "stroke-width":2,"stroke-dasharray":yr===2027?"3 3":"none"});
+        const point=add("circle",{cx:x(yr),cy:y(current),r:yr===year?5:3,stroke:color,
+          "stroke-width":1.5,fill:yr===2027?"var(--background)":color});
+        const title=svg("title",{});
+        title.textContent=yr+" · "+name+" "+pct(current);
+        point.append(title);
+        prior=[yr,current];
+      }
+    }
+  }
+  function render(reset) {
+    const year=Number(slider.value), group=filtered(year), active=activeLayer();
+    const comparison=Number(otherYear.value);
+    find("[data-year]").textContent=year;
+    const evaluation = year => isRolling() && year>=2016 && year<=2023 ?
+      "Rolling validation" : isRolling() && year>=2024 && year<=2026 ?
+        "Rolling evaluation" : stage(year);
+    const status=evaluation(year)+(year===2027?" · Uses 2026 survey conditions":"");
+    find("[data-stage]").textContent=status;
+    slider.setAttribute("aria-valuetext",year+" "+status);
+    find("[data-compare-control]").hidden=!compare.checked;
+    otherFigure.hidden=false;
+    find(".fk-maps").classList.add("compare");
+    if(reset) {
+      selection=-1;
+      survey.replaceChildren(new Option("Select a survey","-1"));
+      group.forEach((r,i)=>survey.add(new Option(`${r[4]} · ${r[5]} · #${i+1}`,i)));
+    }
+    survey.value=selection;
+    const caption=(year, group, control, spec)=>{
+      const label=control.selectedOptions[0].textContent;
+      const value=mean(group,spec.value);
+      const count=year===2027 && control.value==="7" ? 0 : group.length;
+      return `${year} · ${label} · ${spec.format(value)} · ${count} ${year===2027 && count?"input surveys":"surveys"}`;
+    };
+    const left = activeLayer(leftLayer.value);
+    const rightYear = compare.checked ? comparison : year;
+    const rightGroup = compare.checked ? filtered(rightYear) : group;
+    find("[data-main-caption]").textContent=caption(year,group,leftLayer,left);
+    otherFigure.querySelector("figcaption").textContent=caption(rightYear,rightGroup,layer,active);
+    const outsideLeft=drawMap(mainMap,group,left,true);
+    const outsideRight=drawMap(otherMap,rightGroup,active,rightYear===year);
+    const outside=outsideLeft || outsideRight;
+    const legend = spec => keys(spec.labels.map((name,i)=>[name,spec.colors[i]]));
+    const sharedScale = left.name === active.name;
+    find("[data-units]").textContent=sharedScale ? left.name : "";
+    find("[data-key]").innerHTML=sharedScale ? legend(left) :
+      "<span>Left: "+left.name+"</span> "+legend(left)+
+      " <span>Right: "+active.name+"</span> "+legend(active);
+    find("[data-outlier]").hidden=!outside;
+    const r=group[selection];
+    const detailYear=rightYear;
+    detail.toggleAttribute("data-selected",Boolean(r));
+    detail.textContent=r ?
+      `Selected survey #${selection+1} · ${r[4]} · ${r[5]} · ${r[6]} eligible colonies · Observed ${pct(observed(r))} · Selected blend ${pct(r[13])} · Experimental blend ${pct(r[14])} · Rolling logistic ${pct(r[11])} · Historical ${pct(r[12])} · Original linear ${pct(r[8])} · Original logistic ${pct(r[9])} · DHW ${r[10].toFixed(1)} °C-weeks` :
+      detailYear===2027 && rightGroup.length && active.value(rightGroup[0])===null ? "Observed bleaching and prediction errors are unavailable for the 2027 scenario." :
+      isRolling() && detailYear<2016 ? "The rolling evaluation starts in 2016. Choose Observed to view earlier surveys." :
+      layer.value==="13" ? "Selected forecast: 75% rolling logistic and 25% historical." + (detailYear===2026 ? " Field surveys through October 29." : "") :
+      layer.value==="14" ? `Experimental weights: ${logisticWeight.toFixed(1)}% rolling logistic and ${(100-logisticWeight).toFixed(1)}% historical. Weights fit on 2016–2023.` :
+      layer.value==="12" && rightGroup.length ? `Every survey in ${detailYear} receives the same ${active.format(active.value(rightGroup[0]))} baseline. Move the year slider to update the rate. The dots can stay the same color when rates are in the same legend range.` :
+      isRolling() ? `Logistic training: ${detailYear-10}–${detailYear-1} · Historical rate: all survey years before ${detailYear}.` +
+        (detailYear===2026 ? " Field surveys through October 29." : "") :
+      detailYear===2026 ? "2026 field surveys through October 29." : "";
+    drawHistory(year);
+  }
+  slider.addEventListener("input",()=>{yearManuallyChosen=true;stop();render(true);});
+  region.addEventListener("change",()=>{stop();render(true);});
+  for(const control of [leftLayer,layer,otherYear,compare]) control.addEventListener("change",()=>{stop();render(false);});
+  function selectSurvey() {
+    const next=Number(survey.value);
+    if(next===selection)return;
+    selection=next;
+    stop();
+    render(false);
+  }
+  survey.addEventListener("input",selectSurvey);
+  survey.addEventListener("change",selectSurvey);
+  play.addEventListener("click",()=>{
+    if(timer){stop();return;}
+    if(!yearManuallyChosen || slider.value===slider.max || (isRolling() && Number(slider.value)<2016)){
+      slider.value=isRolling()?2016:slider.min;
+      render(true);
+    }
+    yearManuallyChosen=true;
+    play.textContent="Pause";
+    timer=setInterval(()=>{
+      slider.stepUp();
+      render(true);
+      if(slider.value===slider.max)stop();
+    },900);
+  });
+  render(true);
+})();
+
+  </script>
+</section>
+</main></body></html>
